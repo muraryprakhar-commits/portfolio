@@ -150,7 +150,7 @@ const COLLS = {
 const T = [
   { id: "pralavya", title: "Pralavya's Sacrifice", font: "cinzel", kind: "Original short film", meta: ["Short film", "9m 40s", "Drama", "Chess", "Hindi and English"], motif: "chess", pal: 1,
     play: { en: YT.en, hi: YT.hi }, badge: ["Award winner", "gold"],
-    card: "stills/pralavya-01.avif", full: "stills/pralavya-01.avif", poster: "art/pralavya-poster.avif",
+    card: "art/pralavya-card.avif", full: "stills/pralavya-01.avif", tall: "art/pralavya-p.avif", phone: "art/pralavya-m.avif", poster: "art/pralavya-poster.avif",
     stills: [1, 2, 3, 4, 5].map(n => `stills/pralavya-0${n}.avif`), stillsNote: "Five frames from the 4K master, and the final poster.",
     hook: "A grandmaster asks a prodigy to lose the final.",
     laurels: ["Best Narrative Director, Goa Short Film Festival", "Special Festival Mention, 16th Dada Saheb Phalke Film Festival", "13 awards and nominations"],
@@ -520,6 +520,6 @@ const MOTIF = {
   case: A => `<rect x='82' y='88' width='136' height='88' rx='9' fill='rgba(245,239,230,.14)' stroke='${C}' stroke-width='2.5'/><path d='M124 88V74a7 7 0 0 1 7-7h38a7 7 0 0 1 7 7v14' fill='none' stroke='${C}' stroke-width='2.5'/><path d='M82 122h136' stroke='${C}' stroke-width='2' opacity='.55'/><circle cx='150' cy='122' r='16' fill='${A}'/><path d='M143 114h14M143 119h14M146 114c6 0 8 3 8 5s-2 5-8 5l9 8' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/><g fill='${A}' opacity='.8'><circle cx='240' cy='70' r='7'/><circle cx='252' cy='92' r='5'/><circle cx='60' cy='160' r='6'/></g>`,
   play: A => `<circle cx='150' cy='118' r='56' fill='rgba(245,239,230,.08)' stroke='${C}' stroke-width='3'/><circle cx='150' cy='118' r='74' fill='none' stroke='${A}' stroke-width='1.5' opacity='.6'/><path d='M135 90v56l46-28z' fill='${A}'/>`
 };
-T.forEach(t => { if (!t.card) { t.card = `art/${t.id}-card.avif`; t.full = `art/${t.id}.avif`; } });
+T.forEach(t => { if (!t.card) { t.card = `art/${t.id}-card.avif`; t.full = `art/${t.id}.avif`; t.phone = `art/${t.id}-m.avif`; } });
 return { $, $$, esc, RM, YT, thumb, MAIL, REEL, I, ROLES, ROLE_KEYS, COLLS, T, byId, SCRIPT, PAL, C, MOTIF };
 })();

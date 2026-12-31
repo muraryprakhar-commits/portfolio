@@ -422,3 +422,23 @@ dialog.lightbox::backdrop{background:rgba(2,4,12,.92)}
 
 /* small phones: nothing may widen the page */
 @media(max-width:430px){html,body{overflow-x:clip}.viewers{min-width:0;max-width:100vw}.menu a{padding-inline:7px}}
+
+/* art direction: phones get their own crop, shown at its own size so it stays sharp */
+picture{display:contents}
+.d-bg picture img,.tr-bg picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tr-bg picture img{animation:kb 26s ease-in-out infinite alternate}
+.avatar[class*="av-"]{background-origin:border-box}
+@media (max-width:560px) and (orientation:portrait){
+  .slide{height:min(122vw,520px)}
+  .slide-in{background:#070b1a}
+  .slide .bg:has(+picture img),.d-bg>span:has(+picture img),.tr-bg>span:has(+picture img){display:none}
+  .slide img.bg{height:auto;aspect-ratio:5/4;bottom:auto;-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
+  .slide .shade{background:linear-gradient(0deg,#070b1a 0%,rgba(7,11,26,.9) 34%,rgba(7,11,26,0) 56%)}
+  .slide.tall img.bg{height:100%;aspect-ratio:auto;object-position:50% 0;-webkit-mask-image:none;mask-image:none}
+  .d-hero{min-height:0;padding-top:min(66vw,370px)}
+  .d-bg picture img{height:auto;aspect-ratio:5/4;bottom:auto;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+  .d-bg::after{background:linear-gradient(180deg,rgba(4,7,20,.45) 0,rgba(4,7,20,0) 90px)}
+  .tr-bg{inset:120px 0 auto;height:80vw;overflow:hidden;opacity:.8;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 70%,transparent)}
+}
+@media (max-width:1024px) and (orientation:portrait){.d-bg picture img{object-position:88% 50%}}
+@media (max-width:360px) and (orientation:portrait){.slide{height:440px}}

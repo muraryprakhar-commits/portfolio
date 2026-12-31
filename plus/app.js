@@ -27,7 +27,9 @@ function upgradeThumbs(root) {
 }
 const fontCls = f => "f-" + (f || "ui");
 const ytImg = (id, cls, lazy) => `<img${cls ? ` class="${cls}"` : ""} src="${thumb(id)}" data-yt="${id}" alt=""${lazy ? ` loading="lazy" decoding="async"` : ""} onerror="this.remove()">`;
-const keyImg = (t, mode, cls, lazy) => t.card ? `<img${cls ? ` class="${cls}"` : ""} src="${mode === "card" ? t.card : t.full}" alt=""${lazy ? ` loading="lazy"` : ""} decoding="async" onerror="this.remove()">` : (t.img ? ytImg(t.img, cls, lazy) : "");
+const PHONE = "(max-width: 560px) and (orientation: portrait)";
+const pic = (small, img) => small ? `<picture><source media="${PHONE}" srcset="${small}">${img}</picture>` : img;
+const keyImg = (t, mode, cls, lazy) => t.card ? pic(mode === "card" ? "" : (mode === "hero" && t.tall) || t.phone, `<img${cls ? ` class="${cls}"` : ""} src="${mode === "card" ? t.card : t.full}" alt=""${lazy ? ` loading="lazy"` : ""} decoding="async" onerror="this.remove()">`) : (t.img ? ytImg(t.img, cls, lazy) : "");
 const visual = (t, mode) => `<span class="art">${art(t.motif, t.pal, mode)}</span>` + keyImg(t, mode, "art", 1);
 const hrefOf = t => t.special === "trailer" ? "#/trailer" : `#/title/${t.id}`;
 
@@ -68,12 +70,12 @@ function slideHTML(t, k) {
   const r = ROLES[role] || ROLES.all;
   const personal = role && role !== "all" && t.id === r.hero;
   const kicker = personal ? `Because you're hiring for <b>${esc(r.name)}</b>` : `<b>${esc(t.kind)}</b>${t.badge ? " · " + esc(t.badge[0]) : ""}`;
-  const bg = `<span class="bg">${art(t.motif, t.pal, NARROW.matches ? "detail" : "hero")}</span>` + keyImg(t, "full", "bg", k > 0);
+  const bg = `<span class="bg">${art(t.motif, t.pal, NARROW.matches ? "detail" : "hero")}</span>` + keyImg(t, "hero", "bg", k > 0);
   let btns;
   if (t.play) btns = `<a class="btn btn-play" href="#/watch/${t.id}/en">${I.play}Play</a><a class="btn btn-ghost" href="#/title/${t.id}">Details</a>`;
   else if (t.special === "trailer") btns = `<a class="btn btn-play" href="#/trailer">${I.play}Play trailer</a><a class="btn btn-ghost" href="${MAIL}">Email me</a>`;
   else btns = `<a class="btn btn-play" href="#/title/${t.id}">Details</a>`;
-  return `<div class="slide" role="group" aria-roledescription="slide" aria-label="${k + 1} of ${slides.length}: ${esc(t.title)}" data-href="${hrefOf(t)}"><div class="slide-in">${bg}<span class="shade"></span><div class="copy"><p class="kicker">${kicker}</p><h2 class="tl ${fontCls(t.font)}">${esc(t.title)}</h2><p class="tag">${esc(t.hook || t.logline)}</p><div class="btns">${btns}</div></div></div></div>`;
+  return `<div class="slide${t.tall ? " tall" : ""}" role="group" aria-roledescription="slide" aria-label="${k + 1} of ${slides.length}: ${esc(t.title)}" data-href="${hrefOf(t)}"><div class="slide-in">${bg}<span class="shade"></span><div class="copy"><p class="kicker">${kicker}</p><h2 class="tl ${fontCls(t.font)}">${esc(t.title)}</h2><p class="tag">${esc(t.hook || t.logline)}</p><div class="btns">${btns}</div></div></div></div>`;
 }
 NARROW.addEventListener("change", () => renderHero());
 function renderHero() {
@@ -371,7 +373,7 @@ const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2
 const TRBG = { img: "stills/pralavya-01.avif", chess: "stills/pralavya-04.avif", frames: "art/launch.avif", venn: "art/swa.avif", bars: "art/trustmrr.avif" };
 function trBgFor(si) {
   const b = SCRIPT[si].bg, src = TRBG[b];
-  return `<span>${b === "img" ? art("chess", 1, "detail") : art(b, si + 1, "detail")}</span>` + (src ? `<img src="${src}" alt="" decoding="async" onerror="this.remove()">` : "");
+  return `<span>${b === "img" ? art("chess", 1, "detail") : art(b, si + 1, "detail")}</span>` + (src ? pic(src.startsWith("art/") ? src.replace(".avif", "-m.avif") : b === "img" ? "art/pralavya-m.avif" : "", `<img src="${src}" alt="" decoding="async" onerror="this.remove()">`) : "");
 }
 function trPaint() {
   let k = cues.findIndex(c => trT >= c.start && trT < c.start + c.dur);
